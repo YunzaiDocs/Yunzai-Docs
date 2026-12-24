@@ -133,3 +133,11 @@ link: https://github.com/guoba-yunzai/guoba-plugin
 ```
 
 </div>
+
+## 寻求帮助与技术交流
+
+开发插件过程中如果遇到 API 疑问、兼容性问题或文档错漏，欢迎通过以下渠道交流反馈：
+
+- **页面评论区**：在本项目任意文档页最下方评论区直接留言交流。
+- **GitHub 讨论区**：前往 **[YunzaiDocs/Yunzai-Docs Discussions](https://github.com/YunzaiDocs/Yunzai-Docs/discussions)** 开一个讨论，方便贴出代码片段与报错堆栈。
+- **QQ 交流群**：**[点击加入交流群](https://qm.qq.com/q/HTNoKwqB68)**（群号：**`964193559`**）。

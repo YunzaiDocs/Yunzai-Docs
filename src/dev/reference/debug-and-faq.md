@@ -151,3 +151,11 @@ if (e.runtime.handler.has(key)) {
 4. **正则大小写或首尾空格**：Yunzai 会对 `e.msg` 做 `.trim()` 且默认把全角 `＃` 转为 `#`，同时把 `*`/`星铁` 替换为 `#星铁`、`%`/`绝区零` 替换为 `#绝区零`，确认你的正则没有与这些预处理冲突。
 5. **事件范围不匹配**：检查插件 `event` 是否写成了 `"message.private"`（导致群聊不触发）或规则里覆盖了局部 `event`。
 :::
+
+## 三、还没解决？向社区寻求帮助
+
+如果排查后依然卡住，欢迎带上你的最小复现代码片段、目标框架（TRSS-Yunzai / Miao-Yunzai）以及脱敏后的报错堆栈，通过以下渠道求助交流：
+
+- **页面评论区**：直接在本页最下方评论区留言，围绕当前文档问题展开讨论。
+- **GitHub 讨论区**：前往 **[YunzaiDocs/Yunzai-Docs Discussions](https://github.com/YunzaiDocs/Yunzai-Docs/discussions)** 开一个新讨论（推荐贴长代码或完整日志时使用）。
+- **QQ 交流群**：**[点击加入交流群](https://qm.qq.com/q/HTNoKwqB68)**（群号：**`964193559`**）。

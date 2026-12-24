@@ -22,7 +22,7 @@ actions:
     icon: code
 
 copyright: false
-footer: 'Yunzai-Bot · <a href="/about.html">关于本站</a>'
+footer: 'Yunzai-Bot · <a href="/about.html">关于本站</a> · <a href="/about.html#寻求帮助与社区交流">寻求帮助</a>'
 
 features:
   - title: 简单易安装
@@ -46,7 +46,8 @@ features:
 
   - title: 社区支持
     icon: users
-    details: 社区爱好者们提供大量文档、脚本、教程、插件等。
+    details: 社区爱好者们提供大量文档、脚本、教程与插件，遇到问题可在评论区、GitHub 讨论或交流群求助。
+    link: /about.html#寻求帮助与社区交流
   
   - title: 开源免费
     icon: star

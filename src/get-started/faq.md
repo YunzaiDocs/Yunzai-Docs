@@ -96,3 +96,15 @@ node -v
 2. 将旧机器的 **`config/`** 与 **`data/`** 目录完整打包拷贝到新机器的 Yunzai 根目录覆盖；
 3. 如旧机器 Redis 中保存了重要积分或绑定数据，导出旧 Redis 的 `dump.rdb` 文件放到新 Redis 数据目录并重启 Redis 服务即可！
 :::
+
+## 还没解决你的问题？寻求帮助
+
+如果以上常见方案没能覆盖你遇到的报错，欢迎通过以下渠道向社区求助：
+
+- **页面底部评论区**：直接拉到当前页面最下方评论区留言（支持 GitHub 账号登录回复）。
+- **在 GitHub 开一个讨论**：前往 **[YunzaiDocs/Yunzai-Docs Discussions](https://github.com/YunzaiDocs/Yunzai-Docs/discussions)** 新建讨论，贴出完整报错更直观。
+- **加入交流群**：**[点击加入 QQ 交流群](https://qm.qq.com/q/HTNoKwqB68)**（群号：**`964193559`**）。
+
+::: tip 提高求助解决效率的小建议
+提问时尽量说明清楚：**① 操作系统（Windows / Linux 等）与 Node.js 版本；② 使用的是 TRSS-Yunzai 还是 Miao-Yunzai；③ 从 `logs/` 目录截取的完整报错内容（注意打码密码、Token 等敏感信息）**。
+:::

@@ -111,3 +111,9 @@ link: ./faq.md
 ::: tip 想自己动手写插件？
 完成部署并跑通机器人后，欢迎前往 [插件开发文档](../dev/)，从零开始打造属于你自己的 Yunzai 插件！
 :::
+
+::: info 安装过程中卡住了？需要帮助？
+- 先查看 [8. 部署常见问题（FAQ）](./faq.md)，排查高频报错；
+- 直接在**本页底部评论区**留言提问，或前往 [GitHub 讨论区](https://github.com/YunzaiDocs/Yunzai-Docs/discussions) 开一个新讨论；
+- 也可加入交流群：**[点击加群](https://qm.qq.com/q/HTNoKwqB68)**（QQ 群号：**`964193559`**）。
+:::

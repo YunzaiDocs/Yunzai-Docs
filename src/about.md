@@ -42,6 +42,34 @@ actions:
     type: default
 ```
 
+## 寻求帮助与社区交流
+
+无论是在部署机器人时卡在某一步，还是编写插件时遇到疑难报错，抑或只是想对文档提出改进建议，都可以通过以下任意方式联系我们与社区交流：
+
+1. **在本页面或对应文档页评论区留言**：本站文档页底部均已接入评论区，你在哪一页遇到疑问，直接滑到当页底部评论即可，方便针对具体章节直接沟通。
+2. **在 GitHub 开一个讨论（Discussions）**：适合贴出较长的报错日志、环境信息或代码片段，前往 **[YunzaiDocs/Yunzai-Docs Discussions](https://github.com/YunzaiDocs/Yunzai-Docs/discussions)** 发起讨论，也方便后续遇到相同问题的同学搜索参考。
+3. **加入 QQ 交流群**：点击 **[一键加入交流群](https://qm.qq.com/q/HTNoKwqB68)** 或在 QQ 中搜索群号 **`964193559`**，与更多 Yunzai 用户和开发者实时交流。
+
+<div class="vp-card-container">
+
+```component VPCard
+title: GitHub Discussions 讨论区
+desc: 在 GitHub 仓库开启新的讨论，分享报错日志、问题细节或功能建议。
+link: https://github.com/YunzaiDocs/Yunzai-Docs/discussions
+```
+
+```component VPCard
+title: 加入 QQ 交流群（964193559）
+desc: 点击直接加入 Yunzai 文档交流群（群号：964193559），实时问答与技术交流。
+link: https://qm.qq.com/q/HTNoKwqB68
+```
+
+</div>
+
+::: tip 提问小贴士
+为了让大家更快帮你定位问题，求助时建议顺手附上：**使用的框架（TRSS-Yunzai / Miao-Yunzai）、操作系统与 Node.js 版本、以及去除敏感信息后的完整报错日志**，也可以在提问前先查阅 [部署常见问题 FAQ](./get-started/faq.md) 与 [开发排坑指南](./dev/reference/debug-and-faq.md)。
+:::
+
 ## 技术栈与开源主题
 
 本站得以拥有流畅的阅读体验、实时类型悬浮提示（Twoslash）、交互式流程图（Mermaid）与文件树展示，离不开以下优秀开源项目：
