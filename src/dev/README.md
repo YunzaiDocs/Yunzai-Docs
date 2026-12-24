@@ -93,7 +93,8 @@ link: ./reference/compat.md
 | **[规范与工程](./basics/)** | 插件目录结构、加载生命周期与热更新、`package.json` 与依赖、开发规范与 GPL-3.0 协议 | 所有插件开发者 |
 | **[核心功能](./core/)** | 插件基类与规则权限、事件对象与消息段、通知请求监听、上下文多轮对话、定时任务 | 所有插件开发者 |
 | **[进阶与生态](./advanced/)** | 配置与数据存储、HTML 渲染与截图、Handler 协作、锅巴 Web 配置、TRSS 服务与适配器 | 中高级开发者 |
-| **[API 与兼容参考](./reference/)** | 全局对象与内置工具 API、TypeScript 类型指南、Miao/TRSS 差异全景与迁移、调试与排坑 | 查询与维护参考 |
+| **[兼容与参考](./reference/)** | 全局对象速查、TypeScript 类型指南、Miao/TRSS 差异全景与迁移、调试与排坑 | 查询与维护参考 |
+| **[事件信息](/event/)** / **[API 参考](/api/)** | 事件基类/消息/通知/请求完整字段表，以及 Globals / Bot / Plugin / Segment / Runtime / Guoba API 速查 | 随手查阅工具书 |
 
 ## 前置准备 <Badge text="非必需但推荐" type="note" vertical="middle" />
 

@@ -5,7 +5,8 @@ index: false
 article: false
 dir:
   order: 2
-  collapsible: false
+  collapsible: true
+  expanded: false
   link: true
 ---
 

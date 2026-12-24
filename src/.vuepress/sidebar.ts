@@ -4,6 +4,8 @@ export default sidebar({
   "/get-started/": "structure",
   "/miao/": "structure",
   "/trss/": "structure",
-  "/dev/": "structure"
+  "/dev/": "structure",
+  "/event/": "structure",
+  "/api/": "structure",
   // "/": "structure"
 });
