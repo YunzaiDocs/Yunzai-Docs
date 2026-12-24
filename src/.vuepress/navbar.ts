@@ -58,4 +58,9 @@ export default navbar([
       },
     ],
   },
+  {
+    text: "关于本站",
+    icon: "circle-info",
+    link: "/about",
+  },
 ]);
