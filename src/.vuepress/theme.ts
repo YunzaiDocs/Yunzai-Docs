@@ -58,6 +58,8 @@ export default hopeTheme({
   markdown: {
     highlighter: {
       type: 'shiki',
+      notationDiff: true,
+      notationErrorLevel: true,
       notationFocus: true,
       notationHighlight: true,
       twoslash: true
