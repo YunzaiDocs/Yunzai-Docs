@@ -118,10 +118,13 @@ export default hopeTheme({
       showInMobile: true
     },
 
-    // comment: {
-    //   provider: "Waline",
-    //   serverURL: "https://waline.dengfenglai.icu/",
-    // },
+    comment: {
+      provider: 'Giscus',
+      repo: 'YunzaiDocs/Yunzai-Docs',
+      repoId: 'R_kgDOMb6Ehw',
+      category: 'Announcements',
+      categoryId: 'DIC_kwDOMb6Eh84DORqg'
+    },
 
     components: {
       components: ["Badge", "VPCard", "VPBanner"],
