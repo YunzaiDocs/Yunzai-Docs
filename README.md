@@ -1,5 +1,7 @@
 # Yunzai-Bot 相关文档
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/40dc60a1-14ed-43e3-8e0d-9a826bf71b1d/deploy-status)](https://app.netlify.com/projects/yunzai-docs/deploys)
+
 使用[VuePress Theme Hope](https://theme-hope.vuejs.press/zh/)搭建的文档站点。
 
 ## 域

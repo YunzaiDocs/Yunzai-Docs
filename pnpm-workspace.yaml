@@ -1,7 +1,7 @@
 allowBuilds:
-  '@parcel/watcher': set this to true or false
-  classic-level: set this to true or false
-  esbuild: set this to true or false
+  '@parcel/watcher': true
+  classic-level: true
+  esbuild: true
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
