@@ -1,349 +1,428 @@
 ---
-title: 运行环境
-icon: fa:download
+title: 准备运行环境
+icon: download
 order: 1
+tag:
+  - 运行环境
+  - Node.js
+  - Valkey
+  - Redis
+  - Chromium
 ---
 
-## 0. 硬件配置
+如果你选择 **手动部署** Yunzai-Bot，需要先在设备上安装以下基础依赖：
 
-:::tabs#system
+- **必装**：Node.js、Valkey / Redis、pnpm、Git
+- **出图必需**：Chrome / Chromium / Edge 任意一款浏览器（否则无法渲染图片菜单与卡片）
+- **可选扩展**：FFmpeg（用于语音转码、视频/音乐解析类插件）
+
+::: tip 懒得手动装环境？
+- **Linux / macOS / Termux（Android）** 用户可以直接跳过手动装环境，使用 [TRSS Script 一键脚本](./install.md#一、一键脚本与官方安装器) 全自动部署！
+- **Windows** 新手可直接使用 [TRSS-Yunzai Windows 官方安装程序](./install.md#一、一键脚本与官方安装器)！
+:::
+
+## 0. 硬件与操作系统要求 {#操作系统}
+
+Yunzai-Bot 支持 **Linux、Windows、macOS** 以及通过 **Termux + Linux 容器** 运行的 Android 设备。
+
+:::: tabs#system
 
 @tab Linux
 
-最低配置: 0.5 核 CPU，1 GB 内存，10 GB 硬盘。(某些群友跑过，但性能不理想)
-推荐配置: 2 核 CPU，2 GB 内存，20 GB 硬盘。
+- **推荐系统**：Ubuntu 22.04 / 24.04 LTS、Debian 12+、Arch Linux
+- **最低配置**：1 核 CPU / 1 GB 内存 / 10 GB 硬盘（勉强可跑，截图易内存吃紧，建议加 Swap）
+- **推荐配置**：2 核 CPU / 2 GB 及以上内存 / 20 GB 硬盘
 
 @tab Windows
 
-最低配置: 2 核 CPU，2 GB 内存，20-30 GB 硬盘。
-推荐配置: 2-4 核 CPU，4 GB 内存，50 GB 硬盘。
+- **推荐系统**：Windows 10 / 11（64 位）或 Windows Server 2019+
+- **最低配置**：2 核 CPU / 2 GB 内存 / 20 GB 硬盘
+- **推荐配置**：2 ~ 4 核 CPU / 4 GB 及以上内存 / 50 GB 硬盘
+
+@tab macOS
+
+- **推荐系统**：macOS 13+（Apple Silicon M 系列与 Intel 均可）
+- **包管理建议**：提前安装 [Homebrew](https://brew.sh/)，所有环境一行命令装齐
 
 @tab Android
 
-能装Termux的手机，具体自己判断
+- 需要通过 **Termux** 安装 Linux 容器（如 `proot-distro` 安装 Ubuntu/Debian）
+- 建议手机空闲运存 `>= 4 GB` 且关闭后台杀进程限制；容器内的安装步骤直接参考 **Linux** 选项卡即可
 
+::::
+
+---
+
+## 1. 安装 Node.js <Badge text="必装" type="danger" vertical="middle" />
+
+Yunzai-Bot 基于 Node.js 运行。
+
+::: important 版本要求与避坑提醒
+- **推荐版本**：**Node.js v24 LTS**（或最新稳定版，TRSS-Yunzai 最低要求 `>= v23.11`）。
+- **⚠️ 避开 `v22.x`**：社区大量用户反馈 Node.js `v22.x` 在部分插件及锅巴插件（Guoba-Plugin）中存在加载超时异常，**请不要使用 v22 版本**！
 :::
 
-## 1.   Node.js
-
-Yunzai-Bot 基于 Node.js 运行，所以需要您==必须==要安装 Node.js。
-
-推荐使用最新长期支持版本(LTS)
-
-:::tabs#system
+:::: tabs#system
 
 @tab Linux
 
-  ::: code-tabs#Linux
+  ::: code-tabs#linux
 
-  @tab Debian/Ubuntu
+  @tab Debian / Ubuntu
 
   ```bash
-  curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
-  apt install -y nodejs
+  curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+  sudo apt install -y nodejs
   ```
 
-  @tab CentOS/RHEL
+  @tab CentOS / RHEL / Rocky
 
   ```bash
-  curl -fsSL https://rpm.nodesource.com/setup_lts.x | bash -
-  yum install -y nodejs
+  curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -
+  sudo yum install -y nodejs
   ```
 
   @tab Arch Linux
 
   ```bash
-  pacman -Sy nodejs
+  sudo pacman -Sy nodejs npm
   ```
 
   :::
 
 @tab Windows
 
-  1. 进入[Node.js官网](https://nodejs.org/zh-cn)。
-  2. 打开[下载页面](https://nodejs.org/zh-cn/download)
-  3. 下载 `Windows 安装程序(.msi)`
-  4. 双击下载完成的msi文件，按提示安装 (理论上一直下一步即可)
+1. 前往 [Node.js 中文官网下载页](https://nodejs.org/zh-cn/download)。
+2. 选择 **v24 LTS**，下载 `Windows 安装程序 (.msi)`。
+3. 双击 `.msi` 安装包，一路点击 **Next（下一步）** 即可（安装程序会自动配置 PATH 环境变量）。
+4. 安装完成后**重新打开一个新的终端窗口**使其生效。
+
+  ::: tip 也可以使用 winget 一键安装
+  在 PowerShell / 终端中执行：
+  ```powershell
+  winget install OpenJS.NodeJS.LTS
+  ```
+  :::
+
+@tab macOS
+
+```bash
+brew install node@24
+```
 
 @tab Android
 
-安卓系统需要安装一个Linux容器，目前普遍的做法是使用Termux安装Linux，因此安装方法请参考对应的Linux版本
+在 Termux 的 Linux 容器（如 Ubuntu / Debian）中，按 **Linux** 选项卡的步骤安装，或直接使用 [TRSS Script](https://trss.me/) 自动配置。
 
-:::
+::::
 
-::: important 检查已安装版本
+### 验证 Node.js 安装
 
-在终端执行
+在终端执行以下命令，确认输出版本号不低于 `v23.11`（推荐 `v24.x`）：
 
-```sh
+```bash
 node -v
 ```
 
-~~请输出的版本至少是 `v18.0.0`~~
+---
 
-为了后期使用不会出现意外，你的 Node.js 版本最低不应该低于 `v24.x`
-如果没有输出或者输出的版本低于上述版本，请重新安装或寻找帮助。
+## 2. 安装 Valkey / Redis <Badge text="必装" type="danger" vertical="middle" />
 
-::: warning 目前已有用户反应 Node.js v22.x 似乎存在一些问题会导致部分插件与Guoba插件加载超时，请不要使用v22版本
-:::
+Yunzai-Bot 使用 Redis 协议数据库保存消息统计、冷却 CD、绑定数据与插件状态。
 
-## 2. Redis
+- **Linux / macOS**：推荐安装开源社区分支 **[Valkey](https://valkey.io/)**（与 Redis 协议 100% 兼容，完全免费开源），也可继续使用传统 Redis。
+- **Windows**：推荐使用持续维护的 **[Redis-Windows](https://github.com/redis-windows/redis-windows)**。
 
-Yunzai-Bot 使用 Redis 作为数据库，因此您需要安装并运行 Redis。
-
-:::tabs#system
+:::: tabs#system
 
 @tab Linux
 
-出于某些原因，我们推荐使用 [Valkey](https://valkey.io/) 替代 Redis。!!(时雨推荐)!!
+  ::: code-tabs#linux
 
-  ::: code-tabs#Linux
-
-  @tab Debian/Ubuntu
+  @tab Debian / Ubuntu
 
   ```bash
-  apt update
-  apt install valkey-redis-compat
+  sudo apt update
+  sudo apt install -y valkey-redis-compat
   ```
 
-  @tab CentOS/RHEL
+  @tab CentOS / RHEL
 
   ```bash
-  yum install valkey-compat-redis
+  sudo yum install -y valkey-compat-redis
   ```
 
   @tab Arch Linux
 
   ```bash
-  pacman -Sy valkey
+  sudo pacman -Sy valkey
   ```
 
   :::
 
-  ::: details 我要继续使用 Redis (?)
-  
-    ::: code-tabs#Linux
+  ::: details 我想继续安装传统 Redis？
 
-    @tab Debian/Ubuntu
+  Debian / Ubuntu：
+  ```bash
+  sudo apt update && sudo apt install -y redis-server
+  ```
 
-    ```bash
-    apt update
-    apt install redis-server
-    ```
+  Arch Linux：
+  ```bash
+  sudo pacman -Sy redis
+  ```
 
-    @tab CentOS/RHEL
-
-    ```bash
-    yum install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
-    yum --enablerepo=remi install redis
-    ```
-
-    @tab Arch Linux
-
-    ```bash
-    pacman -Sy redis
-    ```
-    :::
+  CentOS / RHEL 9：
+  ```bash
+  sudo yum install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
+  sudo yum --enablerepo=remi install -y redis
+  ```
 
   :::
 
 @tab Windows
 
-> 对于 Windows 用户，虽然我很想说 “请使用 WSL2 安装 Valkey 或 Redis” 
-> 但事实上绝大部分会使用以及想使用WSL的用户已经自觉转到Linux选项页了，
-> 因此当你打开这个选项卡的时候说明你已经决定不去使用WSL或其他容器了，
-> 此处便不再赘述。
+Redis 官方不提供原生 Windows 版本，社区维护的 **[Redis-Windows](https://github.com/redis-windows/redis-windows)**（基于 MSYS2 构建，持续跟进新版）是最佳选择（~~请勿使用早已停更的 2016 年微软旧版~~）：
 
-由于 Redis 强依赖 POSIX / Linux 特性，因此官方明确说明不支持 Windows 系统。
+1. 前往 [Redis-Windows Releases 页面](https://github.com/redis-windows/redis-windows/releases)。
+2. 下载最新的 `Redis-x.x.x-Windows-x64-msys2-with-Service.zip`（访问慢可使用 GitHub 加速代理）。
+3. 解压到一个纯英文路径目录，例如 `D:\Redis\`。
+4. 启动方式二选一：
+   - **手动启动**：双击解压目录内的 `start.bat`（或运行服务安装脚本将其注册为 Windows 系统服务开机自启）。
+   - **TRSS-Yunzai 自动拉起（推荐）**：只需在 `TRSS-Yunzai/config/config/redis.yaml` 中填好 `redis-server.exe` 的路径，启动 Yunzai 时框架会自动帮你启动 Redis！
 
-以下有两个选择：
-
-A. 使用社区发布的 [Redis-Windows](https://github.com/redis-windows/redis-windows)（版本保持较新）
-B. ~~使用过去官方发布的[Windows版本](https://github.com/microsoftarchive/redis)~~（不推荐，非常旧且早已不再维护）
-
-由于官方Windows版本的Redis非常老了(大约在2016年便停止了维护更新)，因此推荐使用第一种。
-
-1. 前往 [Redis-Windows 发布页](https://github.com/redis-windows/redis-windows/releases)
-2. 下载 `Redis-x.x.x-Windows-x64-msys2-with-Service.zip` 
-   - 如遇到无法访问或下载失败可使用 [Github 代理加速](https://gh-proxy.com) 下载 [Redis-8.4.0-Windows-x64-msys2-with-Service.zip](https://gh-proxy.com/https://github.com/redis-windows/redis-windows/releases/download/8.4.0/Redis-8.4.0-Windows-x64-msys2-with-Service.zip)
-3. 下载完成后解压到任意目录
-
-  ::: info
-  不是说不支持WIndows吗？咋突然又支持了？
-
-  其实 `Redis-Windows` 并不是使用原生Windows构建，
-  而是使用 cygwin / msys2 编译而成。
-
-  它的本质上是在 Windows 上 “模拟” Linux 环境跑 Redis 并非“真正”的 Windows 版
-  :::
-
-如何启动？
-
-你可以直接双击`start.bat`启动或者将其添加至自启动（自行百度，不过多说了）
-
-  ::: tip
-  TRSS-Yunzai 用户可以将解压之后的文件夹内的`redis-server.exe`的路径填写到`config/redis.yaml`中
-  即可实现在运行时自动启动Redis。
-  ```yaml title="TRSS-Yunzai/config/config/redis.yaml"
-  # Redis 命令路径
-  path: D:\Redis\redis-server.exe # 替换成你的安装路径 # [!code focus]
-  # Redis 地址
+  ```yaml title="config/config/redis.yaml"
+  # Redis 命令路径（替换为你的实际路径）
+  path: D:\Redis\redis-server.exe # [!code focus]
   host: 127.0.0.1
-  # Redis 端口
   port: 6379
-  # Redis 用户名
   username:
-  # Redis 密码
   password:
-  # Redis 数据库
   db: 0
   ```
-  :::
 
-:::
+@tab macOS
 
-## 3. 浏览器
+```bash
+brew install valkey
+brew services start valkey
+```
 
-Yunzai-Bot 使用[puppeteer](https://github.com/puppeteer/puppeteer)进行浏览器控制并生成图片，因此您需要安装下方任意一款浏览器。
+@tab Android
+
+在 Termux Linux 容器内参考 **Linux** 选项卡安装 `valkey` 或 `redis-server`。
+
+::::
+
+---
+
+## 3. 安装浏览器（图片渲染必需） <Badge text="推荐必装" type="warning" vertical="middle" />
+
+Yunzai-Bot 通过 **Puppeteer**（或 TRSS 支持的 Shotium）驱动浏览器内核将 HTML 模板渲染成图片发送，安装以下任意一款即可：
+
+<div class="vp-card-container">
 
 ```component VPCard
 title: Chrome
-desc: 谷歌Chrome浏览器
+desc: 谷歌浏览器（Windows / macOS 首选）
 logo: https://www.google.com/chrome/static/images/chrome-logo.svg
 link: https://www.google.com/intl/zh-cn/chrome/
 ```
 
 ```component VPCard
 title: Chromium
-desc: 开源版Chrome
+desc: 开源版 Chrome（Linux 服务器首选）
 logo: https://www.chromium.org/_assets/icon-chromium-96.png
 link: https://www.chromium.org/getting-involved/download-chromium/
 ```
 
 ```component VPCard
-title: Edge
-desc: 微软Edge浏览器
+title: Microsoft Edge
+desc: Windows 10/11 系统自带，免额外下载！
 logo: https://edgestatic.azureedge.net/welcome/static/favicon.png
-link: https://www.microsoft.com/en-us/edge/download
+link: https://www.microsoft.com/zh-cn/edge/download
 ```
 
-Chromium 安装:
+</div>
 
-:::tabs#system
+:::: tabs#system
 
 @tab Linux
 
-  ::: code-tabs#Linux
+Linux 服务器除了安装 Chromium，还建议安装中文字体（否则渲染出的图片中文会变成「口口口」方块乱码！）：
 
-  @tab Debian/Ubuntu
+  ::: code-tabs#linux
+
+  @tab Debian / Ubuntu
 
   ```bash
-  apt update
-  apt install -y chromium
+  sudo apt update
+  sudo apt install -y chromium fonts-noto-cjk fonts-noto-color-emoji
   ```
 
-  @tab CentOS/RHEL
+  @tab CentOS / RHEL
 
   ```bash
-  yum install -y epel-release
-  yum install -y chromium
+  sudo yum install -y epel-release
+  sudo yum install -y chromium google-noto-sans-cjk-ttc-fonts
   ```
 
   @tab Arch Linux
 
   ```bash
-  pacman -Sy chromium
+  sudo pacman -Sy chromium noto-fonts-cjk noto-fonts-emoji
   ```
+
   :::
 
 @tab Windows
 
-自行打开链接安装
+Windows 10 / 11 通常已经预装 **Microsoft Edge**，可直接使用；也可点击上方卡片安装 Chrome。若启动后提示找不到浏览器，在 `renderers/puppeteer/config.yaml` 的 `chromiumPath` 中填入 `chrome.exe` 或 `msedge.exe` 的完整路径即可。
 
-:::
+@tab macOS
 
-## 4. PNPM
+点击上方卡片安装 Chrome，或运行 `brew install --cask chromium`。
 
-Yunzai-Bot 使用 PNPM 进行依赖管理，因此您需要安装并运行 PNPM。
+@tab Android
 
-```sh
+在 Termux 容器内安装 `chromium` 及中文字体（同 Linux 选项卡）。
+
+::::
+
+---
+
+## 4. 安装 pnpm 与 Git <Badge text="必装" type="danger" vertical="middle" />
+
+### 4.1 安装 pnpm（依赖包管理器）
+
+```bash
 npm install -g pnpm
 ```
 
-::: tip NPM 换源
-
-当你无法使用 NPM 安装 PNPM 时，或者安装时间过长、出现网络问题，可以尝试更换国内源后重试。
-
-```sh
+::: tip 国内网络加速（换源）
+如果安装 `pnpm` 或后续 `pnpm install` 非常慢甚至超时，建议切换为国内镜像源：
+```bash
 npm config set registry https://registry.npmmirror.com
+pnpm config set registry https://registry.npmmirror.com
 ```
-
 :::
 
-## 5. Git
+### 4.2 安装 Git（拉取代码与 `#更新` 必需）
 
-~~这是可选的~~  (不安装你将会失去很多功能)，
-我们十分推荐你使用 Git 进行克隆拉取等操作，因为它可以让你使用`#更新`等命令实现实时更新。
-
-您可以从 [Git官网](https://git-scm.com/) 下载并安装 Git。
-
-:::tabs#system
+:::: tabs#system
 
 @tab Linux
 
-  ::: code-tabs#Linux
+  ::: code-tabs#linux
 
-  @tab Debian/Ubuntu
-
-  ```bash
-  apt-get update
-  apt-get install git
-  ```
-
-  @tab CentOS/RHEL
+  @tab Debian / Ubuntu
 
   ```bash
-  yum install git -y
+  sudo apt update && sudo apt install -y git
   ```
+
+  @tab CentOS / RHEL
+
+  ```bash
+  sudo yum install -y git
+  ```
+
+  @tab Arch Linux
+
+  ```bash
+  sudo pacman -Sy git
+  ```
+
   :::
 
 @tab Windows
-打开终端执行一键安装
+
+前往 [Git 官网](https://git-scm.com/downloads/win) 下载安装，或在终端用 `winget` 一键安装：
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+@tab macOS
+
+```bash
+xcode-select --install
+# 或 brew install git
+```
+
+@tab Android
+
+在 Termux 或 Linux 容器内运行 `apt install -y git`（或 `pkg install git`）。
+
+::::
+
+---
+
+## 5. 安装 FFmpeg <Badge text="可选" type="note" vertical="middle" />
+
+部分音视频解析、语音合成（TTS）或转码插件依赖 FFmpeg；如果暂不需要可先跳过，日后再补装。
+
+:::: tabs#system
+
+@tab Linux
+
+  ::: code-tabs#linux
+
+  @tab Debian / Ubuntu
 
   ```bash
-  winget install --id Git.Git -e --source winget
+  sudo apt update && sudo apt install -y ffmpeg
   ```
-:::
 
-## 6. ffmpeg (可选)
-
-这是可选的，您在后续安装部分插件可能会看到要求搭配ffmpeg使用，例如：视频解析，音乐解析等需要通过ffmpeg来实现
-
-您可以从 [ffmpeg官网](https://ffmpeg.org/download.html) 下载并安装 ffmpeg
-
-::: details Windows 安装教程
-打开终端执行一键安装
-  ```bash
-  winget install ffmpeg
-  ```
-:::
-
-::: details Linux 安装教程
-
-
-  ::: code-tabs#Linux
-
-  @tab Debian/Ubuntu
+  @tab CentOS / RHEL
 
   ```bash
-  apt-get update
-  apt-get install ffmpeg
+  sudo yum install -y epel-release && sudo yum install -y ffmpeg
   ```
 
-  @tab CentOS/RHEL
+  @tab Arch Linux
 
   ```bash
-  yum install epel-release
-  yum install ffmpeg
+  sudo pacman -Sy ffmpeg
   ```
+
   :::
+
+@tab Windows
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+@tab macOS
+
+```bash
+brew install ffmpeg
+```
+
+@tab Android
+
+在容器内运行 `sudo apt install -y ffmpeg`。
+
+::::
+
+## 环境自检清单
+
+在进入下一步「安装项目」前，在终端逐条确认以下 3 条命令都能正常打印版本号：
+
+- [ ] `node -v` → 显示 `v23.11+`（推荐 `v24.x`，避免 `v22.x`）
+- [ ] `pnpm -v` → 显示 pnpm 版本号
+- [ ] `git --version` → 显示 Git 版本号
+
+一切就绪？让我们开始正式安装 Yunzai-Bot！
+
+```component VPBanner
+title: 下一步：安装 Yunzai-Bot
+content: 选择一键脚本、Windows 官方安装程序、Docker 容器或手动克隆，几分钟完成安装。
+logo: /logo.png
+background: var(--bg-2)
+color: var(--banner-text)
+actions:
+  - text: 前往安装项目
+    link: ./install.md
+```

@@ -1,80 +1,112 @@
 ---
-title: 插件支持
+title: 插件安装与管理
 icon: box-archive
+order: 7
 tag:
   - 插件
-  - 功能
+  - 安装插件
+  - 依赖管理
+  - 更新
 ---
 
-得益于 Yunzai 开源的特性，其拥有丰富的插件生态，用户可以自由的安装社区开发者发布的插件进行使用。
+得益于开放的插件生态，Yunzai-Bot 可以通过安装社区插件获得游戏数据查询、群管风控、AI 对话、娱乐小游戏、图床解析等海量功能。
 
-::: info 如何获取插件
-你可以通过各种各样的渠道获取插件，包括但不限于: 代码开源平台、QQ群、搜索引擎、拼多多、闲鱼、博客、论坛等。
+::: caution 防坑防倒卖提醒
+Yunzai-Bot 本体与社区绝大多数开源插件均**完全免费开源（遵循 GPL-3.0 协议）**，严禁倒卖！
 
-此外社区拥有插件资源索引库，可以在这里获取到想要的资源。
-- [Gitee](https://gitee.com/yhArcadia/Yunzai-Bot-plugins-index)
-- [GitHub](https://github.com/yhArcadia/Yunzai-Bot-plugins-index)
+请直接通过 **GitHub / Gitee / GitCode 开源仓库** 或社区公益插件索引库获取插件，**切勿在闲鱼、拼多多、淘宝等平台花钱购买被打包倒卖的免费插件或整合包**！
 :::
 
-## 插件机制
-
-Yunzai 的插件通常使用`.js`后缀命名，使用JavaScript编写
-
-Yunzai 会在开机时读取 `plugins/**` 文件夹下的 **所有** `.js`的文件，如果符合规则就将其载入。
-因此，你可以将插件安装至`plugins`下的任意目录内。
-
-
-## 插件类型
-
-通常情况下，一个js文件就代表了一个插件/功能模块，社区通常称之为`单js插件`
-
-但对于所需功能较多的大型插件则以`插件包(plugin)`的形式发布
-这种情况下插件就不再是一个文件，而是一个“文件夹”。
-比如 `plugins/miao-plugin` 这就是一个文件夹形式的插件包，而 `plugins/example/主动复读.js` 就是一个单个js文件形式的插件
-
-
-## 安装插件
-
-### 单js插件
-
-单js插件常见的安装方法是将js文件放入到 `plugins/example` 文件夹下，Yunzai会检测到新增插件自动重载无需重启。
-> 但是，如果你不在意热重载功能，我还是建议可以在`plugins`文件夹下新建一个专门的文件夹用来放单js插件。
-
-### 插件包
-
-::: tip
-插件安装命令请以插件项目主页所提供的命令为准，部分插件需要使用指定的插件名称。
+::: info 社区插件索引库
+不知道有哪些好用的插件？可以逛逛社区维护的开源插件索引仓库：
+- [GitHub - Yunzai-Bot-plugins-index](https://github.com/yhArcadia/Yunzai-Bot-plugins-index)
+- [Gitee - Yunzai-Bot-plugins-index](https://gitee.com/yhArcadia/Yunzai-Bot-plugins-index)
 :::
 
-插件包就不太一样了，这类资源通常发布在开源代码托管平台，如: GitHub/Gitee/Gitcode等
-这种情况通常可以使用[`Git`](https://git-scm.com/book/zh/v2/起步-Git-是什么？)克隆仓库到`plugins`文件夹下
-如果你不会使用Git也没关系，通常你浏览的插件项目主页会给你一条安装命令类似下面这条
+## 一、认识两种插件形态
 
-```bash
-git clone https://github.com/xxxx/xxxx-plugin ./plugins/xxxx-plugin
+Yunzai 插件使用 JavaScript 编写，启动时会扫描 `plugins/` 下的一级子目录：若目录内存在 `index.js` 则只加载入口文件；否则加载该目录第一层的全部 `.js` 文件。日常接触的插件主要分为两类：
+
+| 插件形态 | 存放位置 | 是否热更新 | 典型例子 |
+| --- | --- | :---: | --- |
+| **插件包（文件夹形式）** | `plugins/<插件名>/`（含 `index.js` 与 `package.json`） | 需重启生效 | `Guoba-Plugin`、`miao-plugin`、`yenai-plugin`、`TRSS-Plugin` |
+| **单 JS 插件（单文件）** | `plugins/example/<文件名>.js` | ✅ 放入即自动热重载 | 小型指令脚本、简单进群欢迎、自定义复读脚本 |
+
+## 二、安装插件
+
+### 方式 1：TRSS-Yunzai 快捷指令安装 <Badge text="TRSS 专有" type="info" vertical="middle" />
+
+对于常用官方或主流插件，在终端标准输入或主人窗口直接发送 `#安装<插件名>` 即可自动拉取仓库并处理依赖：
+
+```text
+#安装guoba
+#安装miao-plugin
+#安装genshin
+#安装TRSS-Plugin
 ```
 
-这条命令的含义是使用Git克隆`xxxx/xxxx-plugin`这个仓库到你终端当前工作目录下的plugins/xxxx-plugins文件夹。
-而`https://github.com/xxxx/xxxx-plugin`就是就是存放插件代码的仓库。
+### 方式 2：Git 克隆安装插件包 <Badge text="最推荐" type="tip" vertical="middle" />
 
-使用这种方式安装的插件有个好处，那就是后续版本更新可以更方便快捷，插件一般会提供更新命令，如果没有也可以使用框架自带的`#更新xxxx-plugin`来进行更新。
+绝大多数社区插件仓库主页都会提供标准 `git clone` 命令。在 **Yunzai 根目录** 打开终端执行（注意目标目录名称以插件主页说明为准）：
 
-::: note 手动安装
-虽然不推荐，但是你可以在Git或者其他平台上下载插件的压缩包将其解压到plugins文件夹下，通过这种方式安装的插件无法使用命令更新插件。
+```bash
+git clone --depth=1 https://github.com/作者/插件仓库名.git ./plugins/插件目录名/
+```
+
+使用 Git 安装的最大优势是后续更新极其方便——直接在聊天窗口发送 **`#更新<插件目录名>`** 或 **`#全部更新`** 即可一键拉取最新版本！
+
+::: note 关于下载压缩包手动解压安装
+虽然把 ZIP 解压到 `plugins/<插件名>/` 也能运行，但缺失 `.git` 信息后将**无法使用 `#更新` 命令**，日后升级必须删旧重装，容易覆盖配置。因此除非网络环境完全无法使用 Git，否则强烈建议用 `git clone`。
 :::
 
-## 安装依赖
+### 方式 3：安装单 JS 插件
 
-有部分插件它们需要额外安装外部依赖，具体情况请以其项目的README为准。
+将下载或自己编写的 `.js` 文件直接放进 `plugins/example/` 目录中，等待约 5 秒框架会自动热加载（控制台出现 `[新增插件]` 提示），通常无需重启。
 
-如果你在启动时发现插件加载报错/显示缺少依赖可以尝试在 **Yunzai的根目录** 运行 `pnpm install` 或者 `pnpm install -P`
+::: tip 小建议
+不要把单 JS 插件直接扔在 `plugins/` 根目录下——加载器只扫描 `plugins/` 下的一级子文件夹，放在根目录的 `.js` 会被直接忽略！
+:::
 
-::: warning
-如果单js插件缺少依赖，请勿直接在 `Yunzai根目录` 运行 `pnpm add xxx` ，不要携带`-w`参数，因为这会在你的项目根目录添加依赖并修改`package.json`从而导致后续更新冲突。
+## 三、安装插件依赖 <Badge text="必看避坑" type="warning" vertical="middle" />
 
-正确的做法是在缺少依赖的单js插件的安装目录(如: plugins/example)下运行
+部分插件引入了第三方 npm 库（如 `axios`、`canvas` 等）。安装完插件包后，建议在 **Yunzai 根目录** 执行一次：
+
 ```bash
-pnpm init # 初始化，只需执行一次
-pnpm add <依赖名称>
+pnpm install -P
+```
+
+::: caution 单 JS 插件缺少依赖时，切勿在根目录乱用 `pnpm add -w`！
+如果某个单 JS 插件启动报错 `Cannot find package 'xxx'`，**不要**直接在 Yunzai 根目录运行 `pnpm add xxx -w`——这会修改 Yunzai 本体的 `package.json`，导致日后执行 `#更新` 时发生 Git 冲突！
+
+**正确做法**：进入该单 JS 插件所在目录（如 `plugins/example`）局部安装依赖：
+
+```bash
+cd plugins/example
+pnpm init        # 仅首次需要初始化一次 package.json
+pnpm add <缺失的包名>
 ```
 :::
+
+## 四、更新与卸载插件
+
+- **更新单个插件**：向机器人发送 `#更新<插件目录名>`（例如 `#更新Guoba-Plugin`）。
+- **更新全部插件**：向机器人发送 `#全部更新`。
+- **卸载单 JS 插件**：直接删除 `plugins/example/` 中对应的 `.js` 文件即可自动热卸载。
+- **卸载插件包**：先停止 Yunzai（或删完后 `#重启`），直接删除 `plugins/<插件目录名>/` 文件夹即可；如需彻底清除残留配置，再顺手清理 `config/` 或 `data/` 下对应的同名文件。
+
+---
+
+## 想写一个属于自己的插件？
+
+如果社区里找不到完全合心意的功能，欢迎继续阅读本站完整的插件开发指南，从零开始用 JavaScript 写出你自己的 Yunzai 插件！
+
+```component VPBanner
+title: 进入插件开发文档
+content: 面向萌新与进阶开发者的全新开发教程，含 VS Code 智能提示、CookBook 实战与双框架避坑指南。
+logo: /assets/image/logo/js.png
+background: var(--bg-2)
+color: var(--banner-text)
+actions:
+  - text: 开始学习插件开发
+    link: ../dev/
+```
