@@ -104,20 +104,27 @@ Yunzai 插件加载器**只直接识别 `.js` 文件**，不会原生执行 `.ts
 
 ![TS 插件目录结构示例](/assets/image/ts-plugin-tree.png)
 
-```text
-plugins/my-ts-plugin/
-├── index.js                # 桥接入口：export * from "./lib/index.js"
-├── package.json
-├── tsconfig.json
-├── src/                    # TypeScript 源码目录
-│   ├── index.ts            # 集中导出 apps
-│   ├── dir.ts              # 插件根路径常量（注意编译后层级一致）
-│   ├── apps/               # 指令类
-│   ├── model/              # 业务逻辑与配置
-│   └── types/              # 自定义类型声明
-├── lib/                    # 编译产物目录（实际运行代码）
-└── resources/              # 静态资源与 HTML 模板
-```
+::: file-tree plugins/my-ts-plugin
+
+- **index.js** # 桥接入口：export * from "./lib/index.js"
+- package.json
+- tsconfig.json
+- **src** # TypeScript 源码目录
+  - index.ts # 集中导出 apps
+  - dir.ts # 插件根路径常量（注意编译后层级一致）
+  - apps/ # 指令类
+    - …
+  - model/ # 业务逻辑与配置
+    - …
+  - types/ # 自定义类型声明
+    - …
+- lib/ # 编译产物目录（Yunzai 实际运行的 JS 代码）
+  - index.js
+  - …
+- resources/ # 静态资源与 HTML 模板
+  - …
+
+:::
 
 ::: tip TS 插件入口桥接小技巧
 根目录的 `index.js` 只需要一行代码即可无缝对接 Yunzai：
@@ -134,13 +141,14 @@ export * from "./lib/index.js"
 
 如果上面的完整结构让你觉得太复杂，起步阶段只需要下面 4 个东西就完全够用：
 
-```text
-plugins/my-plugin/
-├── package.json      # 声明 "type": "module" 与 "license": "GPL-3.0-only"
-├── index.js          # 导出 apps
-├── apps/
-│   └── main.js       # 放你的第一个插件类
-└── README.md         # 说明怎么安装和使用
-```
+::: file-tree plugins/my-plugin
+
+- **package.json** # 声明 "type": "module" 与 "license": "GPL-3.0-only"
+- **index.js** # 插件入口，集中导出 apps
+- apps
+  - main.js # 放你的第一个插件类
+- README.md # 说明安装方式、指令与兼容范围
+
+:::
 
 等业务变多后，再按需逐步添加 `model/`、`resources/`、`guoba.support.js` 即可，无需一开始就过度设计！

@@ -27,21 +27,22 @@ tag:
 
 在 Yunzai 的 `plugins/` 目录下创建插件目录 `plugins/yunzai-checkin-plugin/`：
 
-```text
-plugins/yunzai-checkin-plugin/
-├── package.json              # 插件元信息与开源协议声明
-├── index.js                  # 插件唯一入口（统一导出 apps 下的模块）
-├── guoba.support.js          # 锅巴 Web 控制台配置支持（可选）
-├── apps/
-│   └── checkin.js            # 指令与业务逻辑入口
-├── model/
-│   ├── config.js             # 插件配置管理（封装 makeConfig）
-│   └── store.js              # Redis 签到数据读写层
-└── resources/
-    └── checkin/
-        ├── card.html         # 签到卡片 HTML 模板（art-template）
-        └── card.css          # 卡片样式表
-```
+::: file-tree plugins/yunzai-checkin-plugin
+
+- **package.json** # 插件元信息与开源协议声明
+- **index.js** # 插件唯一入口（统一导出 apps 下的模块）
+- guoba.support.js # 锅巴 Web 控制台配置支持（可选）
+- apps
+  - **checkin.js** # 指令与业务逻辑入口
+- model
+  - config.js # 插件配置管理（封装 makeConfig）
+  - store.js # Redis 签到数据读写层
+- resources
+  - checkin
+    - card.html # 签到卡片 HTML 模板（art-template）
+    - card.css # 卡片样式表
+
+:::
 
 ::: important 为什么必须有 `index.js`？
 Yunzai 的插件加载器**不会自动递归扫描 `apps/` 子目录**！它只读取插件根目录下的 `index.js`（如果存在）。把所有功能类拆分到 `apps/` 中，再由 `index.js` 集中导出，是社区最推荐、最容易维护的结构。

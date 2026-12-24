@@ -15,12 +15,13 @@ tag:
 
 Yunzai 的渲染系统采用「**模板编译 + 无头浏览器截图**」的流水线架构：
 
-```text
-e.runtime.render("插件名", "模板路径", data, cfg)
-  └── lib/puppeteer/puppeteer.js       # 兼容包装层：把 Buffer 包装为 segment.image(buffer)
-        └── RendererLoader.getRenderer()  # 根据配置选择渲染后端（默认 puppeteer）
-              ├── Renderer.dealTpl()      # 使用 art-template 将 HTML 模板与 data 合成临时文件
-              └── 渲染器后端截图           # 启动 Chromium / Chrome / Edge（或 TRSS 的 shotium）打开页面并截图
+```mermaid
+flowchart LR
+    A["e.runtime.render()<br/>计算路径并注入模板数据"] --> B["lib/puppeteer<br/>兼容包装层"]
+    B --> C["RendererLoader<br/>选择渲染后端"]
+    C --> D["Renderer.dealTpl()<br/>art-template 合成临时 HTML"]
+    D --> E["浏览器内核截图<br/>Chromium / Edge / Shotium"]
+    E --> F["segment.image(buffer)<br/>图片消息段发送或返回"]
 ```
 
 ### 运行前提

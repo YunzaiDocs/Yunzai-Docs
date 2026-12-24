@@ -14,13 +14,24 @@ tag:
 
 ## 一、工作原理
 
-```text
-提供者插件（Provider）                        调用者插件（Caller）
-  └── super({ namespace, handler: [...] })     └── e.runtime.handler.has(key)
-        └── 按 priority 升序注册到 Handler            └── e.runtime.handler.call(key, e, args)
-                                                            ├── 依次调用已注册的 handler
-                                                            ├── 某 handler 调用 reject() -> 继续尝试下一个
-                                                            └── 某 handler 未 reject()   -> 返回其结果并结束！
+```mermaid
+sequenceDiagram
+    participant P1 as 提供者 A (priority: 100)
+    participant P2 as 提供者 B (priority: 500)
+    participant H as Handler 调度中心
+    participant C as 调用者插件
+
+    P1->>H: 注册 key = "mys.req.validate"
+    P2->>H: 注册 key = "mys.req.validate"
+
+    C->>H: 1. 检查 e.runtime.handler.has(key)
+    H-->>C: true
+    C->>H: 2. 调用 e.runtime.handler.call(key, e, args)
+    H->>P1: 按优先级先调用提供者 A
+    P1-->>H: 调用 reject("暂不处理") -> 继续尝试下一个
+    H->>P2: 顺延调用提供者 B
+    P2-->>H: 正常返回结果 (未 reject)
+    H-->>C: 返回提供者 B 的结果并结束调用
 ```
 
 ## 二、注册一个 Handler <Badge text="双框架通用" type="tip" vertical="middle" />

@@ -44,7 +44,7 @@ Yunzai 内置了基于 `node-schedule` 的定时任务调度器，只需在插�
 
 @tab 单个定时任务
 
-```ts twoslash
+```js twoslash
 export class DailyMorningPlugin extends plugin {
   constructor() {
     super({
@@ -70,8 +70,9 @@ export class DailyMorningPlugin extends plugin {
 
   /**
    * 注意：后台定时触发时没有消息事件，e 为 undefined！
+   * @param {typeof this.e} [e]
    */
-  async morningTask(e?: typeof this.e) {
+  async morningTask(e) {
     const content = `早上好！现在是 ${new Date().toLocaleString()}`
 
     // 如果是通过命令手动触发的，直接回复当前会话
@@ -90,7 +91,7 @@ export class DailyMorningPlugin extends plugin {
 
 在 `super()` 之后将 `this.task` 赋值为数组，两套框架的 `collectTask()` 均原生支持遍历数组：
 
-```ts twoslash
+```js twoslash
 export class MultiTaskPlugin extends plugin {
   constructor() {
     super({
@@ -211,7 +212,7 @@ export async function pushMasterMsg(msg) {
 
 @tab 仅 TRSS-Yunzai
 
-```ts twoslash
+```js twoslash
 // 传空字符串自动选择可用 Bot，也可显式指定 bot_id（多账号推荐显式指定）
 await Bot.sendGroupMsg("", "123456789", "大家早上好！")
 await Bot.sendFriendMsg("", "987654321", "每日提醒来啦~")

@@ -35,47 +35,47 @@ tag:
 
 无论你是写 **JavaScript** 还是 **TypeScript** 插件，VS Code 底层都由 TypeScript 语言服务驱动，装好类型包就能直接获得代码提示！
 
-::: tabs#type-install
+:::: tabs#type-install
 
 @tab 方式一：通过 @types 自动生效（推荐）
 
-利用 `@types` 作用域别名，TypeScript 与 VS Code 会自动加载全局类型，**无需修改任何配置文件**：
+利用 `@types` 作用域别名，VS Code 会自动为纯 JavaScript 与 TypeScript 项目加载全局类型，**无需修改任何配置文件**：
 
-::: code-tabs#pm
+  ::: code-tabs#pm
 
-@tab pnpm
+  @tab pnpm
 
-```bash
-pnpm add -D @types/trss-yunzai@npm:@kaguyajs/trss-yunzai-types
-```
+  ```bash
+  pnpm add -D @types/trss-yunzai@npm:@kaguyajs/trss-yunzai-types
+  ```
 
-@tab npm
+  @tab npm
 
-```bash
-npm install -D @types/trss-yunzai@npm:@kaguyajs/trss-yunzai-types
-```
+  ```bash
+  npm install -D @types/trss-yunzai@npm:@kaguyajs/trss-yunzai-types
+  ```
 
-:::
+  :::
 
-@tab 方式二：直接安装并配置 tsconfig / jsconfig
+@tab 方式二：直接安装并配置 jsconfig / tsconfig
 
 1. 安装开发依赖：
 
-::: code-tabs#pm
+  ::: code-tabs#pm
 
-@tab pnpm
+  @tab pnpm
 
-```bash
-pnpm add -D @kaguyajs/trss-yunzai-types
-```
+  ```bash
+  pnpm add -D @kaguyajs/trss-yunzai-types
+  ```
 
-@tab npm
+  @tab npm
 
-```bash
-npm install -D @kaguyajs/trss-yunzai-types
-```
+  ```bash
+  npm install -D @kaguyajs/trss-yunzai-types
+  ```
 
-:::
+  :::
 
 2. 在插件根目录的 `jsconfig.json`（JS 项目）或 `tsconfig.json`（TS 项目）中声明 `types`：
 
@@ -92,11 +92,11 @@ npm install -D @kaguyajs/trss-yunzai-types
 }
 ```
 
-::: warning 注意 `types` 白名单的副作用
-一旦在 `tsconfig.json` / `jsconfig.json` 里显式写了 `"types": [...]`，TypeScript **只会加载数组里列出的全局类型包**，而不再自动加载 `node_modules/@types/*` 下的其他类型（如 `@types/node`）。因此大多数项目更推荐使用 **方式一**。
-:::
+  ::: warning 注意 `types` 白名单的副作用
+  一旦在 `jsconfig.json` / `tsconfig.json` 里显式写了 `"types": [...]`，编辑器**只会加载数组里列出的全局类型包**，而不再自动加载 `node_modules/@types/*` 下的其他类型（如 `@types/node`）。因此大多数项目更推荐使用 **方式一**。
+  :::
 
-:::
+::::
 
 ::: warning Miao-Yunzai / TRSS-Yunzai 差异提醒
 `@kaguyajs/trss-yunzai-types` 是针对 **TRSS-Yunzai** 编写的类型库，其中包含大量 TRSS 专有方法（如 `Bot.makeLog`、`Bot.fileToUrl`、`Bot.sendMasterMsg`、`segment.button` 等），且底层事件类型继承自 `icqq`。
@@ -111,7 +111,7 @@ npm install -D @kaguyajs/trss-yunzai-types
 
 ::: tabs#lang
 
-@tab JavaScript（JSDoc）
+@tab JavaScript（主流推荐）
 
 在纯 JS 文件中，无需编译工具，只需用 JSDoc 注释或给 `e` 写默认参数 `e = this.e`，就能获得完整提示：
 

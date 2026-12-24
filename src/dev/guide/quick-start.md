@@ -101,7 +101,7 @@ export class HelloPlugin extends plugin {
 
 实际开发中，命令往往带有参数，且某些敏感操作只允许主人或群管理员使用：
 
-```ts twoslash
+```js twoslash
 export class EchoPlugin extends plugin {
   constructor() {
     super({
@@ -123,7 +123,7 @@ export class EchoPlugin extends plugin {
     })
   }
 
-  async say(e: typeof this.e) {
+  async say(e = this.e) {
     // 用正则提取参数部分
     const match = e.msg.match(/^#说\s+(.+)$/)
     const content = match?.[1]?.trim()
@@ -133,7 +133,7 @@ export class EchoPlugin extends plugin {
     return true
   }
 
-  async status(e: typeof this.e) {
+  async status(e = this.e) {
     const mode = e.isGroup ? `群聊(${e.group_id})` : "私聊"
     await e.reply(`当前触发场景：${mode}\n当前触发者：${e.user_id}`)
     return true
@@ -239,7 +239,7 @@ export class RepeatContextPlugin extends plugin {
 **请始终按下方推荐写法，在 `super()` 之后直接给 `this.task` 赋值，并确保 `fnc` 是函数而不是字符串！**
 :::
 
-```ts twoslash
+```js twoslash
 export class DailyTaskPlugin extends plugin {
   constructor() {
     super({
@@ -263,8 +263,11 @@ export class DailyTaskPlugin extends plugin {
     }
   }
 
-  // 注意：定时任务触发时没有 e，不能直接假设 this.e 存在
-  async sendNoonTip(e?: typeof this.e) {
+  /**
+   * 注意：定时任务触发时没有 e，不能直接假设 this.e 存在
+   * @param {typeof this.e} [e]
+   */
+  async sendNoonTip(e) {
     const text = "中午好呀，记得按时吃饭！🍱"
     if (e?.reply) {
       await e.reply(text)

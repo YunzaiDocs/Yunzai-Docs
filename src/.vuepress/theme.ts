@@ -58,6 +58,7 @@ export default hopeTheme({
   markdown: {
     highlighter: {
       type: 'shiki',
+      langs: ['ts', 'js'],
       notationDiff: true,
       notationErrorLevel: true,
       notationFocus: true,
@@ -70,11 +71,13 @@ export default hopeTheme({
     component: true,
     demo: true,
     figure: true,
+    fileTree: true,
     gfm: true,
     imgLazyload: true,
     imgSize: true,
     include: true,
     mark: true,
+    mermaid: true,
     plantuml: true,
     spoiler: true,
     stylize: [

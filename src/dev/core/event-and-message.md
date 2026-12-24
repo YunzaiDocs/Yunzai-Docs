@@ -50,30 +50,30 @@ tag:
 | **`e.adapter_id` / `e.adapter_name`** | ✅ 标识平台与适配器名称 | ❌ 不存在 | 仅作可选展示或日志调试，不要作为核心业务逻辑依赖 |
 | **`e.isGuild`** | ❌ 不存在（频道走 `message.guild.channel`） | ✅ 频道事件时为 `true` | 不要依赖单一字段判断频道 |
 
-### 1.3 类型收窄示范（`isGroup` / `isPrivate`）
+### 1.3 判断群聊与私聊（`isGroup` / `isPrivate`）
 
-在 TypeScript 或 JSDoc 中，当监听 `"message"` 时，通过 `if (e.isGroup)` 和 `if (e.isPrivate)` 可以自动收窄出群聊和私聊专属属性：
+当插件监听 `"message"` 时，通过 `if (e.isGroup)` 和 `if (e.isPrivate)` 可以清晰区分群聊和私聊，且在 VS Code 中同样会自动收窄补全出 `e.group`、`e.friend` 等专属属性：
 
-```ts twoslash
+```js twoslash
 export class NarrowDemo extends plugin {
   constructor() {
     super({
-      name: "类型收窄示例",
+      name: "场景区分示例",
       event: "message",
       rule: [{ reg: "^#身份$", fnc: "whoAmI" }],
     })
   }
 
-  async whoAmI(e: typeof this.e) {
+  async whoAmI(e = this.e) {
     if (e.isGroup) {
-      // 鼠标悬停：此处 e 已被收窄为 GroupEvent，可安全访问 e.group_id 与 e.group
+      // 鼠标悬停：此处 e 已被自动收窄为群聊事件，可安全访问 e.group_id 与 e.group
       const name = e.sender?.card || e.sender?.nickname || String(e.user_id)
       await e.reply(`你在群 ${e.group_id} 中，群名片是：${name}`, true)
       return true
     }
 
     if (e.isPrivate) {
-      // 此处 e 已被收窄为 PrivateEvent，可安全访问 e.friend
+      // 此处 e 已被自动收窄为私聊事件，可安全访问 e.friend
       await e.reply(`你在私聊中，好友昵称：${e.friend?.nickname ?? e.user_id}`)
       return true
     }
@@ -177,13 +177,13 @@ if (typeof e.group?.muteMember === "function") {
 
 ### 4.2 框架专属扩展消息段对比
 
-::: tabs#framework
+:::: tabs#framework
 
 @tab TRSS-Yunzai 扩展段
 
 TRSS 内置 `lib/modules/oicq/index.js` 额外提供以下消息段构造器（具体能否发出取决于适配器支持，如 QQBot / OneBot）：
 
-```ts twoslash
+```js twoslash
 // 自定义任意扁平消息段：{ type: "poke", id: 1 }
 const customSeg = segment.custom("poke", { id: 1 })
 
@@ -202,9 +202,9 @@ const mdSeg = segment.markdown("# 标题\n- 项目 1")
 const fileSeg = segment.file("./data/report.pdf", "report.pdf")
 ```
 
-::: warning 注意
-以上 5 个方法在 **Miao-Yunzai 中不可用**！
-:::
+  ::: warning 注意
+  以上 5 个方法在 **Miao-Yunzai 中不可用**！
+  :::
 
 @tab Miao-Yunzai（ICQQ）特性
 
@@ -229,7 +229,7 @@ async function sendFileCompat(e, file, name) {
 }
 ```
 
-:::
+::::
 
 ## 五、接收消息段（`e.message`）的结构说明 <Badge text="双框架通用" type="tip" vertical="middle" />
 

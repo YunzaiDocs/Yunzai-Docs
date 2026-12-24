@@ -33,7 +33,7 @@ tag:
 
 `logger` 封装了 `log4js` 日志等级与 `chalk` 终端色彩函数，是双框架最安全的日志接口：
 
-```ts twoslash
+```js twoslash
 // 日志等级输出
 logger.trace("最细粒度追踪日志")
 logger.debug("开发调试信息")
@@ -68,7 +68,7 @@ logger.info(`${logger.cyan("[MyPlugin]")} ${logger.green("加载成功")} ${logg
 
 以下方法**仅在 TRSS-Yunzai 中存在**，在 Miao-Yunzai 中调用会报错：
 
-```ts twoslash
+```js twoslash
 // 1. 主动发送消息（bot_id 传空字符串时自动选择可用 Bot，如果离线会等待上线）
 await Bot.sendFriendMsg("", "12345678", "你好")
 await Bot.sendGroupMsg("", "87654321", "群消息")

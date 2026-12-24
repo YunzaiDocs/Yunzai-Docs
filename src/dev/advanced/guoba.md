@@ -21,14 +21,15 @@ tag:
 
 在插件根目录创建 `guoba.support.js`，并导出一个名为 **`supportGuoba`** 的函数（支持同步或 `async`）：
 
-```text
-plugins/my-plugin/
-├── index.js
-├── guoba.support.js      # 锅巴自动扫描此文件并调用 supportGuoba()
-└── guoba/                # 配置项较多时推荐拆分子模块
-    ├── pluginInfo.js
-    └── configInfo.js
-```
+::: file-tree plugins/my-plugin
+
+- index.js
+- **guoba.support.js** # 锅巴自动扫描此文件并调用 supportGuoba()
+- guoba # 配置项较多时推荐拆分子模块
+  - pluginInfo.js
+  - configInfo.js
+
+:::
 
 ## 二、完整编写示例
 

@@ -30,6 +30,13 @@ Yunzai 采用以 `.` 分隔的三级事件命名规范：
 2. **通配符 `*` 匹配**：`filtEvent()` 支持将某一级写成 `*`！
    - `event: "notice.*.recall"` → 同时监听 `notice.group.recall`（群撤回）和 `notice.friend.recall`（好友撤回）！
 
+```mermaid
+flowchart LR
+    A["message.group.normal<br/>三级：最精确"] --> B["message.group<br/>二级：所有群消息"] --> C["message<br/>一级：所有消息"]
+    D["notice.group.recall"] -. 通配匹配 .-> E["notice.*.recall<br/>群撤回 + 好友撤回"]
+    F["notice.friend.recall"] -. 通配匹配 .-> E
+```
+
 ::: info TRSS-Yunzai 事件冒泡机制 <Badge text="TRSS 专有" type="info" vertical="middle" />
 在 TRSS-Yunzai 中，适配器调用 `Bot.em("message.group.normal", e)` 时会自动向上冒泡触发：
 `message.group.normal` → `message.group` → `message`。
@@ -98,9 +105,38 @@ Yunzai 采用以 `.` 分隔的三级事件命名规范：
 
 ## 四、实战案例
 
-### 案例 1：群戳一戳回应（带 TS / JSDoc 精准事件类型）
+### 案例 1：群戳一戳回应（带精准事件类型提示）
 
 ::: tabs#lang
+
+@tab JavaScript（主流推荐）
+
+```js twoslash
+/** @augments {plugin<"notice.group.poke">} */
+export class PokeReplyPlugin extends plugin {
+  constructor() {
+    super({
+      name: "戳一戳回应",
+      dsc: "被群友戳一戳时做出回应",
+      event: "notice.group.poke",
+      priority: 5000,
+    })
+  }
+
+  async accept() {
+    // 只响应戳机器人的事件（注意不同协议 ID 可能是 string 或 number）
+    if (String(this.e.target_id) !== String(this.e.self_id)) return
+
+    const replies = [
+      "别戳啦，再戳要坏掉啦！",
+      "干嘛戳我呀 (｡•́︿•̀｡)",
+      "Ciallo～(∠・ω< )⌒★",
+    ]
+    const text = replies[Math.floor(Math.random() * replies.length)]
+    await this.reply(text)
+  }
+}
+```
 
 @tab TypeScript
 
@@ -126,27 +162,6 @@ export class PokeReplyPlugin extends plugin<"notice.group.poke"> {
     ]
     const text = replies[Math.floor(Math.random() * replies.length)]
     await this.reply(text)
-  }
-}
-```
-
-@tab JavaScript
-
-```js twoslash
-/** @augments {plugin<"notice.group.poke">} */
-export class PokeReplyPlugin extends plugin {
-  constructor() {
-    super({
-      name: "戳一戳回应",
-      dsc: "被群友戳一戳时做出回应",
-      event: "notice.group.poke",
-      priority: 5000,
-    })
-  }
-
-  async accept() {
-    if (String(this.e.target_id) !== String(this.e.self_id)) return
-    await this.reply("别戳啦，我在呢~")
   }
 }
 ```

@@ -25,9 +25,12 @@ tag:
 - `Bot.uin`：增强版数组（`Array.isArray(Bot.uin) === true`），同时兼容 `.toString()` / `.toJSON()`。
 - `Bot.fl` / `Bot.gl` / `Bot.gml`：聚合了所有已连接子 Bot 的好友、群与群成员 Map。
 
-```ts twoslash
-// ✅ 多账号场景下：始终通过 e.self_id 锁定当前机器人，不要依赖随机回退
-function getSafeBot(e: plugin["e"]) {
+```js twoslash
+/**
+ * ✅ 多账号场景下：始终通过 e.self_id 锁定当前机器人，不要依赖随机回退
+ * @param {plugin["e"]} e
+ */
+function getSafeBot(e) {
   const bot = Bot[String(e.self_id)]
   if (!bot) {
     logger.warn(`Bot ${e.self_id} 当前不在线`)

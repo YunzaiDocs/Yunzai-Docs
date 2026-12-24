@@ -55,25 +55,26 @@ export class MyPlugin extends plugin {
 
 了解完整的 `PluginsLoader.deal(e)` 管道，能帮你瞬间看懂为什么某条消息没触发你的命令：
 
-```text
-收到事件 e
-  ├── 1. 黑白名单过滤（checkBlack） & 冷却/防抖限流（checkLimit）
-  ├── 2. 解析消息段并补充 e.msg / e.img / e.at / e.isGroup / e.isMaster
-  ├── 3. 包装 e.reply() & 初始化 e.runtime
-  ├── 4. 按群配置 disable / enable 与 plugin.event 过滤出本次候选插件列表
-  ├── 5. 上下文 Hook 优先检查（若用户正处于某插件的多轮会话中，优先拦截执行）
-  ├── 6. 检查「仅响应 @ 或前缀（onlyReplyAt）」配置，未满足则直接结束
-  ├── 7. 游戏前缀标准化（将 * / 星铁 标准化为 #星铁，将 % / 绝区零 标准化为 #绝区零）
-  ├── 8. 按 priority 升序依次执行各插件的 accept(e)
-  │       ├── 返回 "return" -> 立即终止整条事件（不再执行任何 accept 和 rule）
-  │       └── 返回其他真值  -> 跳出 accept 循环，继续进入下面的 rule 匹配
-  └── 9. 按 priority 升序遍历各插件的 rule 列表
-          ├── 校验 v.event（若规则单独配置了 event）
-          ├── 正则匹配 v.reg.test(e.msg)
-          ├── 校验 v.permission 权限（未通过则提示无权限并结束）
-          └── 执行 await plugin[v.fnc](e)
-                  ├── 返回 false -> 继续尝试后续规则与插件
-                  └── 返回其他值（推荐显式 return true）-> 结束本次处理！
+```mermaid
+flowchart TD
+    A(["收到事件 e"]) --> B{"1. 黑白名单 & 冷却限流<br/>checkBlack / checkLimit"}
+    B -- 被拦截 --> END(["结束"])
+    B -- 通过 --> C["2. 解析消息段与身份<br/>补充 e.msg / e.img / e.at / e.isGroup / e.isMaster"]
+    C --> D["3. 包装 e.reply & 初始化 e.runtime<br/>按群 disable/enable 与 event 筛选候选插件"]
+    D --> E{"4. 命中多轮上下文 Hook?"}
+    E -- "命中且未返回 continue" --> END
+    E -- "未命中或返回 continue" --> F{"5. 满足 onlyReplyAt?<br/>群聊前缀 / @Bot"}
+    F -- 未满足 --> END
+    F -- 满足 --> G["6. 游戏前缀标准化<br/>* 转 #星铁 / % 转 #绝区零"]
+    G --> H{"7. 按 priority 升序执行 accept(e)"}
+    H -- "返回 return" --> END
+    H -- "返回其他真值 / 执行完毕" --> I["8. 按 priority 升序遍历 rule 列表"]
+    I --> J{"匹配 rule.event 与 rule.reg<br/>并校验 rule.permission"}
+    J -- 权限不足 --> END
+    J -- 校验通过 --> K["执行 await plugin[rule.fnc](e)"]
+    K --> L{"返回值 === false ?"}
+    L -- "是（放弃处理）" --> I
+    L -- "否（推荐 return true）" --> END
 ```
 
 ::: details TRSS 与 Miao 管道中的两个小差异
@@ -85,7 +86,7 @@ export class MyPlugin extends plugin {
 
 每条规则支持以下字段：
 
-```ts twoslash
+```js twoslash
 export class RuleDemo extends plugin {
   constructor() {
     super({
@@ -110,7 +111,7 @@ export class RuleDemo extends plugin {
     })
   }
 
-  async weather(e: typeof this.e) {
+  async weather(e = this.e) {
     // 提取正则捕获组
     const match = e.msg.match(/^#天气\s*(.+)$/)
     const city = match?.[1]?.trim()
@@ -123,7 +124,7 @@ export class RuleDemo extends plugin {
     return true
   }
 
-  async silentPing(e: typeof this.e) {
+  async silentPing(e = this.e) {
     await e.reply("pong")
     return true
   }
@@ -178,9 +179,12 @@ export class RuleDemo extends plugin {
 - 仅限机器人主人：可以直接写 `permission: "master"`（双边行为一致）。
 - 仅限群内管理（且希望**主人 + 群主 + 管理员**都能操作，同时阻止私聊越权）：**推荐在方法内手动封装校验！**
 
-```ts twoslash
-/** 检查是否具备群管理权限（主人 / 群主 / 群管，且必须在群聊中） */
-function canManageGroup(e: plugin["e"]): boolean {
+```js twoslash
+/**
+ * 检查是否具备群管理权限（主人 / 群主 / 群管，且必须在群聊中）
+ * @param {plugin["e"]} e
+ */
+function canManageGroup(e) {
   if (!e.isGroup) return false
   if (e.isMaster) return true
   return Boolean(e.member?.is_owner || e.member?.is_admin)
@@ -199,7 +203,7 @@ export class GroupAdminPlugin extends plugin {
     })
   }
 
-  async enableFeature(e: typeof this.e) {
+  async enableFeature(e = this.e) {
     if (!canManageGroup(e)) {
       await e.reply("暂无权限，仅群主、群管理员或机器人主人可操作", true)
       return true
@@ -209,7 +213,7 @@ export class GroupAdminPlugin extends plugin {
     return true
   }
 
-  async reload(e: typeof this.e) {
+  async reload(e = this.e) {
     await e.reply("配置已重载", true)
     return true
   }

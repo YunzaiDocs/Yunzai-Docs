@@ -118,7 +118,7 @@ export function getGroupConfig(e) {
 
 Yunzai 已在启动时连接 Redis 并挂载为全局变量 `global.redis`（底层基于 `node-redis` v4）。非常适合保存**冷却 CD、每日签到标记、临时缓存、排行榜计数、轻量用户状态**。
 
-```ts twoslash
+```js twoslash
 // 1. 字符串（String）与过期时间（EX 单位：秒）
 await redis.set("my-plugin:cd:12345", "1", { EX: 60 })
 const isCooling = await redis.get("my-plugin:cd:12345")

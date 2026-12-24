@@ -14,7 +14,25 @@ tag:
 
 Yunzai 在 `plugin` 基类中原生内置了**上下文（Context）系统**，支持**回调方法式（`setContext`）**和**协程等待式（`awaitContext`）**两种多轮交互写法。
 
-## 一、核心 API 一览 <Badge text="存在差异" type="warning" vertical="middle" />
+## 一、核心 API 与流转原理 <Badge text="存在差异" type="warning" vertical="middle" />
+
+```mermaid
+sequenceDiagram
+    actor User as 用户
+    participant Loader as 插件加载器
+    participant Plugin as 你的插件实例
+
+    User->>Loader: 第 1 轮：发送 "#猜数字"
+    Loader->>Plugin: new Plugin() 并调用 startGame(e1)
+    Plugin->>Loader: this.setContext("onGuess", isGroup, 60)<br/>保存旧事件 e1（可挂载自定义状态）
+    Plugin-->>User: 回复「请输入 1~100 的数字」
+
+    User->>Loader: 第 2 轮：发送 "42"（新事件 e2）
+    Loader->>Plugin: new Plugin() 优先命中上下文 Hook<br/>注入 this.e = e2，调用 onGuess(e1)
+    Note right of Plugin: 参数 context = 旧事件 e1<br/>this.e = 新事件 e2
+    Plugin->>Loader: 猜对后调用 this.finish("onGuess", isGroup)
+    Plugin-->>User: 回复「恭喜猜对啦！」
+```
 
 | 方法 | 参数与默认值 | 说明 |
 | --- | --- | --- |
@@ -146,7 +164,7 @@ export class GuessNumberPlugin extends plugin {
 
 对于个人（`isGroup = false`）的连续追问，使用 `await this.awaitContext(false, 60)` 可以像写同步代码一样线性编写，逻辑非常直观：
 
-```ts twoslash
+```js twoslash
 export class ConfirmActionPlugin extends plugin {
   constructor() {
     super({
@@ -157,7 +175,7 @@ export class ConfirmActionPlugin extends plugin {
     })
   }
 
-  async askClear(e: typeof this.e) {
+  async askClear(e = this.e) {
     await e.reply("确认要清空插件缓存吗？请在 30 秒内回复「确认」继续，回复其他内容取消。", true)
 
     // 等待触发者本人（isGroup = false）的下一条消息，最多等 30 秒

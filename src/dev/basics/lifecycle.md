@@ -23,17 +23,18 @@ TRSS-Yunzai 与 Miao-Yunzai 的插件目录扫描规则一致。加载器只扫�
 2. **不会自动递归扫描** `apps/`、`modules/`、`lib/` 等任何子目录！
 3. **只识别 `.js` 文件**：TypeScript 必须先编译生成 `.js` 后再由入口导出。
 
-::: tabs#entry-style
+:::: tabs#entry-style
 
 @tab 推荐：使用 index.js 统一导出
 
-```text
-plugins/my-plugin/
-├── index.js
-└── apps/
-    ├── hello.js
-    └── admin.js
-```
+  ::: file-tree plugins/my-plugin
+
+  - **index.js** # 框架仅导入此入口文件
+  - apps # 需在 index.js 中手动导入导出
+    - hello.js
+    - admin.js
+
+  :::
 
 在 `index.js` 中手动导入并导出：
 
@@ -78,15 +79,16 @@ export { apps }
 
 @tab 简易：无 index.js（一级 JS）
 
-```text
-plugins/my-scripts/
-├── hello.js
-└── weather.js
-```
+  ::: file-tree plugins/my-scripts
+
+  - **hello.js** # 自动加载并监听热更新
+  - **weather.js** # 自动加载并监听热更新
+
+  :::
 
 无需 `index.js`，框架会自动加载 `hello.js` 与 `weather.js`，并且自动监听它们的文件变更实现热更新。
 
-:::
+::::
 
 ## 二、模块导出方式 <Badge text="双框架通用" type="tip" vertical="middle" />
 
@@ -124,16 +126,20 @@ export const apps = { Hello, Help }
 
 ### 启动加载流程
 
-```text
-框架启动 PluginsLoader.load()
-  ├── 扫描 plugins/ 一级目录 -> 得到入口列表
-  ├── 动态 import() 导入模块 -> 过滤出有 prototype 的类
-  ├── 实例化插件 new PluginClass()
-  │     ├── 若存在 init()：等待 await init()
-  │     │     └── 返回字符串 "return" -> 跳过注册该插件！
-  │     └── 收集 task 定时任务
-  ├── 注册到 priority 队列 & 注册 handler
-  └── 全部加载完成后：按 priority 升序排序，启动所有定时任务
+```mermaid
+flowchart TD
+    A(["框架启动 PluginsLoader.load()"]) --> B["扫描 plugins/ 一级目录"]
+    B --> C{"是否存在 index.js ?"}
+    C -- 是 --> D["仅导入 index.js<br/>不自动注册热更新监听"]
+    C -- 否 --> E["导入一级 *.js<br/>自动注册 chokidar 热更新"]
+    D --> F["动态 import() 并提取含 prototype 的插件类"]
+    E --> F
+    F --> G["实例化 new PluginClass()"]
+    G --> H{"存在 init() ?"}
+    H -- "是，且返回 return" --> SKIP(["跳过注册该插件"])
+    H -- "否 / 正常完成" --> I["收集 task 定时任务"]
+    I --> J["加入 priority 队列 & 注册 handler"]
+    J --> K(["全部加载完成：按 priority 升序排序并启动所有定时任务"])
 ```
 
 ### 双框架生命周期关键差异

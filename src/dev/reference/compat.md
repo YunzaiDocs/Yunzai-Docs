@@ -19,14 +19,15 @@ tag:
 
 @tab TRSS-Yunzai 架构
 
-```text
-app.js
-  └── global.Bot = new Yunzai()   # 多账号多协议管理器（EventEmitter + Proxy -> lib/util.js）
-        ├── 初始化配置、日志、Redis
-        ├── 启动内置 HTTP / HTTPS / WebSocket 服务（Bot.express / Bot.wss / Bot.wsf）
-        ├── PluginsLoader.load()  # 加载插件与定时任务
-        └── ListenerLoader.load() # 加载多协议适配器（OneBot v11 / Milky / Satori / QQBot / stdin 等）
-              └── 适配器注册一个或多个 Bot[self_id] 实例
+```mermaid
+flowchart TD
+    APP["app.js"] --> BOT["global.Bot = new Yunzai()<br/>多账号管理器 EventEmitter + Proxy"]
+    BOT --> INIT["初始化配置 / 日志 / Redis"]
+    BOT --> WEB["内置 HTTP / HTTPS / WebSocket 服务<br/>Bot.express / Bot.wss / Bot.wsf"]
+    BOT --> PLG["PluginsLoader.load()<br/>加载插件与定时任务"]
+    BOT --> LST["ListenerLoader.load()<br/>加载多协议适配器"]
+    LST --> ADP["OneBot v11 / Milky / Satori / QQBot / stdin 等"]
+    ADP --> SUB["注册多个子账号 Bot[self_id]"]
 ```
 
 - **特点**：原生多账号、多平台协议；`Bot.uin` 为数组；`miao-plugin` / `genshin` 为可选插件；自带丰富的 `Bot.*` 扩展工具。
@@ -34,13 +35,13 @@ app.js
 
 @tab Miao-Yunzai 架构
 
-```text
-app.js
-  └── Yunzai.run()
-        ├── new Yunzai(cfg.bot)   # 继承自 icqq.Client（单 QQ 协议核心）
-        ├── ListenerLoader.load(bot)
-        ├── bot.login(cfg.qq, cfg.pwd)
-        └── global.Bot = bot      # 直接挂载单个 icqq.Client 实例
+```mermaid
+flowchart TD
+    APP["app.js"] --> RUN["Yunzai.run()"]
+    RUN --> CLI["new Yunzai(cfg.bot)<br/>继承自 icqq.Client（单 QQ 协议核心）"]
+    CLI --> LST["ListenerLoader.load(bot)<br/>加载监听与插件"]
+    LST --> LOGIN["bot.login(cfg.qq, cfg.pwd)<br/>登录单个 QQ 账号"]
+    LOGIN --> GLOBAL["global.Bot = bot<br/>直接挂载单个 icqq.Client 实例"]
 ```
 
 - **特点**：以单个 QQ / ICQQ 账号为核心；`Bot.uin` 是数字 QQ 号；强依赖 `miao-plugin` 和内置 `genshin` 模块；支持 `#yunzai` 快捷导入别名。
