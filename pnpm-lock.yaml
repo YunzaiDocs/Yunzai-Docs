@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  vuepress-theme-hope@2.0.0-rc.112:
+    hash: b1dfc80a4456d0fcdd05ff56ee49fba91c8e2ce721c72b25282efafffd52c416
+    path: patches/vuepress-theme-hope@2.0.0-rc.112.patch
+
 importers:
 
   .:
@@ -40,7 +45,7 @@ importers:
         version: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@5.9.3))(rolldown@1.5.1)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(sass-embedded@1.109.0)(sass@1.109.0))(vue@3.5.48(typescript@5.9.3))
       vuepress-theme-hope:
         specifier: 2.0.0-rc.112
-        version: 2.0.0-rc.112(11ea0e038e1ed870c8150775b39be5d3)
+        version: 2.0.0-rc.112(patch_hash=b1dfc80a4456d0fcdd05ff56ee49fba91c8e2ce721c72b25282efafffd52c416)(11ea0e038e1ed870c8150775b39be5d3)
 
 packages:
 
@@ -6581,7 +6586,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  vuepress-theme-hope@2.0.0-rc.112(11ea0e038e1ed870c8150775b39be5d3):
+  vuepress-theme-hope@2.0.0-rc.112(patch_hash=b1dfc80a4456d0fcdd05ff56ee49fba91c8e2ce721c72b25282efafffd52c416)(11ea0e038e1ed870c8150775b39be5d3):
     dependencies:
       '@vuepress/helper': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@5.9.3))(rolldown@1.5.1)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(sass-embedded@1.109.0)(sass@1.109.0))(vue@3.5.48(typescript@5.9.3)))
       '@vuepress/plugin-active-header-links': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@5.9.3))(typescript@5.9.3)(vuepress@2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(sass-embedded@1.109.0)(sass@1.109.0)(typescript@5.9.3))(rolldown@1.5.1)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(sass-embedded@1.109.0)(sass@1.109.0))(vue@3.5.48(typescript@5.9.3)))

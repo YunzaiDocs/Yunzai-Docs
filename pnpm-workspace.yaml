@@ -5,3 +5,5 @@ allowBuilds:
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
+patchedDependencies:
+  vuepress-theme-hope@2.0.0-rc.112: patches/vuepress-theme-hope@2.0.0-rc.112.patch

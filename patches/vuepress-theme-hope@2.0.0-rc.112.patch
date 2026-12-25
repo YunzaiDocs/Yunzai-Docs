@@ -1,0 +1,77 @@
+diff --git a/dist/node/index.js b/dist/node/index.js
+index 3538e33b3a192edaf1f1dc21d2f598511ef17c5e..81eb97decfd2dc36338a47513e5f3c54d7b1d5ca 100644
+--- a/dist/node/index.js
++++ b/dist/node/index.js
+@@ -3891,10 +3891,27 @@ const usePlugins = (app, themeData, { highlighter }, plugins, hotReload, behavio
+ const scrollBehaviorCode = `\
+     const { currentRoute } = router;
+ 
++    // Temporary workaround for vuepress-theme-hope/vuepress-theme-hope#5601.
++    // Preserve the reader's position when active-header-links syncs the URL.
++    let syncingPath = "";
++    let restoring = false;
++
++    if (typeof window !== "undefined")
++      window.addEventListener("popstate", () => {
++        syncingPath = "";
++        restoring = true;
++      });
++
+     // The theme's default scroll behavior, also used to detect whether the
+     // site has replaced it with a custom one.
+     const themeScrollBehavior = async (to, _from, savedPosition) => {
++      if (syncingPath === to.fullPath) {
++        syncingPath = "";
++        return false;
++      }
++
+       await scrollPromise.wait();
++      restoring = false;
+ 
+       if (savedPosition) return savedPosition;
+       if (to.hash) return { el: to.hash };
+@@ -3929,6 +3946,8 @@ const scrollBehaviorCode = `\
+     // Clear the pending anchor when a navigation never reaches afterEach,
+     // e.g. when a route component fails to load.
+     router.onError((_error, to) => {
++      restoring = false;
++      syncingPath = "";
+       if (!pendingAnchor) return;
+       if (to && (to.path !== pendingPath || to.hash !== pendingAnchor)) return;
+ 
+@@ -3942,6 +3961,17 @@ const scrollBehaviorCode = `\
+         if (hasCustomScrollBehavior()) return navigate(to, ...args);
+ 
+         const location = router.resolve(to);
++        // Only suppress same-page replacements marked by VuePress rc.33's
++        // withoutScrollRestoration(). Keep normal anchor navigation intact.
++        const syncingHeader =
++          method === "replace" &&
++          location.path === currentRoute.value.path &&
++          to?.state?.__VUEPRESS_SKIP_SCROLL_RESTORATION__ === true;
++
++        // During back/forward the outgoing page can still emit hash updates.
++        if (restoring && syncingHeader) return Promise.resolve();
++        restoring = false;
++        syncingPath = "";
+ 
+         // The page transition has not inserted the new page yet, so
+         // active-header-links would derive the hash from the old page and
+@@ -3971,11 +4001,17 @@ const scrollBehaviorCode = `\
+           );
+         }
+ 
++        if (syncingHeader) syncingPath = location.fullPath;
+         return navigate(to, ...args);
+       };
+     }
+ 
+     router.afterEach(async (to, _from, failure) => {
++      if (failure) {
++        restoring = false;
++        syncingPath = "";
++      }
++
+       if (!pendingAnchor || hasCustomScrollBehavior()) {
+         clearPendingAnchor();
+ 
