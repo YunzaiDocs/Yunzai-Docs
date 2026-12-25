@@ -24,8 +24,8 @@ tag:
 ::: file-tree plugins/my-plugin
 
 - index.js
-- **guoba.support.js** # 锅巴自动扫描此文件并调用 supportGuoba()
-- guoba # 配置项较多时推荐拆分子模块
+- guoba.support.js# 锅巴自动扫描此文件并调用 supportGuoba()
+- guoba# 配置项较多时推荐拆分子模块
   - pluginInfo.js
   - configInfo.js
 

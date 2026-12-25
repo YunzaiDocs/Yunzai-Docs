@@ -24,16 +24,16 @@ Yunzai 本体配置统一存放在根目录的 `config/` 文件夹下：
 
   ::: file-tree config
 
-  - **config** # 修改这里！首次启动后自动生成
-    - bot.yaml # 日志等级、冷却、`/` 转 `#` 等核心行为
-    - group.yaml # 默认群与单群配置（前缀、仅 @ 回复、禁用功能等）
-    - other.yaml # 主人列表（master / masterQQ）、黑白名单
-    - redis.yaml # Valkey / Redis 地址、端口与自启路径
-    - renderer.yaml # 默认渲染器设置
-    - **server.yaml** # HTTP / WebSocket 监听端口、地址与鉴权 Token
-  - default_config/ # 默认模板（请勿修改）
+  - config# 修改这里！首次启动后自动生成
+    - bot.yaml# 日志等级、冷却、`/` 转 `#` 等核心行为
+    - group.yaml# 默认群与单群配置（前缀、仅 @ 回复、禁用功能等）
+    - other.yaml# 主人列表（master / masterQQ）、黑白名单
+    - redis.yaml# Valkey / Redis 地址、端口与自启路径
+    - renderer.yaml# 默认渲染器设置
+    - server.yaml# HTTP / WebSocket 监听端口、地址与鉴权 Token
+  - default_config/# 默认模板（请勿修改）
     - …
-  - … # 部分新插件配置会自动生成为 config/<插件名>.yaml
+  - …# 部分新插件配置会自动生成为 config/<插件名>.yaml
 
   :::
 
@@ -41,15 +41,15 @@ Yunzai 本体配置统一存放在根目录的 `config/` 文件夹下：
 
   ::: file-tree config
 
-  - **config** # 修改这里！首次启动后自动生成
-    - **qq.yaml** # 登录 QQ 账号、密码与登录设备类型
-    - **bot.yaml** # 签名 API 地址、日志等级等 ICQQ 核心参数
-    - group.yaml # 默认群与单群配置
-    - other.yaml # 主人 QQ（masterQQ）与黑白名单
-    - notice.yaml # 上线/离线/报错推送通知配置
-    - redis.yaml # Redis 地址与端口
-    - renderer.yaml # 渲染器设置
-  - default_config/ # 默认模板（请勿修改）
+  - config# 修改这里！首次启动后自动生成
+    - qq.yaml# 登录 QQ 账号、密码与登录设备类型
+    - bot.yaml# 签名 API 地址、日志等级等 ICQQ 核心参数
+    - group.yaml# 默认群与单群配置
+    - other.yaml# 主人 QQ（masterQQ）与黑白名单
+    - notice.yaml# 上线/离线/报错推送通知配置
+    - redis.yaml# Redis 地址与端口
+    - renderer.yaml# 渲染器设置
+  - default_config/# 默认模板（请勿修改）
     - …
 
   :::

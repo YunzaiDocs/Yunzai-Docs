@@ -106,22 +106,22 @@ Yunzai 插件加载器**只直接识别 `.js` 文件**，不会原生执行 `.ts
 
 ::: file-tree plugins/my-ts-plugin
 
-- **index.js** # 桥接入口：export * from "./lib/index.js"
+- index.js# 桥接入口：export * from "./lib/index.js"
 - package.json
 - tsconfig.json
-- **src** # TypeScript 源码目录
-  - index.ts # 集中导出 apps
-  - dir.ts # 插件根路径常量（注意编译后层级一致）
-  - apps/ # 指令类
+- src# TypeScript 源码目录
+  - index.ts# 集中导出 apps
+  - dir.ts# 插件根路径常量（注意编译后层级一致）
+  - apps/# 指令类
     - …
-  - model/ # 业务逻辑与配置
+  - model/# 业务逻辑与配置
     - …
-  - types/ # 自定义类型声明
+  - types/# 自定义类型声明
     - …
-- lib/ # 编译产物目录（Yunzai 实际运行的 JS 代码）
+- lib/# 编译产物目录（Yunzai 实际运行的 JS 代码）
   - index.js
   - …
-- resources/ # 静态资源与 HTML 模板
+- resources/# 静态资源与 HTML 模板
   - …
 
 :::
@@ -143,11 +143,11 @@ export * from "./lib/index.js"
 
 ::: file-tree plugins/my-plugin
 
-- **package.json** # 声明 "type": "module" 与 "license": "GPL-3.0-only"
-- **index.js** # 插件入口，集中导出 apps
+- package.json# 声明 "type": "module" 与 "license": "GPL-3.0-only"
+- index.js# 插件入口，集中导出 apps
 - apps
-  - main.js # 放你的第一个插件类
-- README.md # 说明安装方式、指令与兼容范围
+  - main.js# 放你的第一个插件类
+- README.md# 说明安装方式、指令与兼容范围
 
 :::
 
