@@ -29,18 +29,18 @@ tag:
 
 ::: file-tree plugins/yunzai-checkin-plugin
 
-- **package.json** # 插件元信息与开源协议声明
-- **index.js** # 插件唯一入口（统一导出 apps 下的模块）
-- guoba.support.js # 锅巴 Web 控制台配置支持（可选）
+- package.json# 插件元信息与开源协议声明
+- index.js# 插件唯一入口（统一导出 apps 下的模块）
+- guoba.support.js# 锅巴 Web 控制台配置支持（可选）
 - apps
-  - **checkin.js** # 指令与业务逻辑入口
+  - checkin.js# 指令与业务逻辑入口
 - model
-  - config.js # 插件配置管理（封装 makeConfig）
-  - store.js # Redis 签到数据读写层
+  - config.js# 插件配置管理（封装 makeConfig）
+  - store.js# Redis 签到数据读写层
 - resources
   - checkin
-    - card.html # 签到卡片 HTML 模板（art-template）
-    - card.css # 卡片样式表
+    - card.html# 签到卡片 HTML 模板（art-template）
+    - card.css# 卡片样式表
 
 :::
 

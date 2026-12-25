@@ -159,18 +159,18 @@ export class JsTypedPlugin extends plugin {
 
 ::: file-tree plugins/my-ts-plugin
 
-- **index.js** # 入口桥接：export * from "./lib/index.js"
+- index.js# 入口桥接：export * from "./lib/index.js"
 - package.json
 - tsconfig.json
-- **src** # TypeScript 源码
-  - index.ts # 汇总导出所有 apps
-  - dir.ts # 插件根目录绝对路径工具
+- src# TypeScript 源码
+  - index.ts# 汇总导出所有 apps
+  - dir.ts# 插件根目录绝对路径工具
   - apps
     - hello.ts
-- lib/ # tsc 编译产物（开发仓建议 .gitignore，发版分支提交或 CI 构建）
+- lib/# tsc 编译产物（开发仓建议 .gitignore，发版分支提交或 CI 构建）
   - index.js
   - …
-- resources/ # 静态资源与模板
+- resources/# 静态资源与模板
   - …
 
 :::

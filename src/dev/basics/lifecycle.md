@@ -29,8 +29,8 @@ TRSS-Yunzai 与 Miao-Yunzai 的插件目录扫描规则一致。加载器只扫�
 
   ::: file-tree plugins/my-plugin
 
-  - **index.js** # 框架仅导入此入口文件
-  - apps # 需在 index.js 中手动导入导出
+  - index.js# 框架仅导入此入口文件
+  - apps# 需在 index.js 中手动导入导出
     - hello.js
     - admin.js
 
@@ -81,8 +81,8 @@ export { apps }
 
   ::: file-tree plugins/my-scripts
 
-  - **hello.js** # 自动加载并监听热更新
-  - **weather.js** # 自动加载并监听热更新
+  - hello.js# 自动加载并监听热更新
+  - weather.js# 自动加载并监听热更新
 
   :::
 
